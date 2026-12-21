@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IT Simulator</title>
+  <meta name="description" content="A troubleshooting RPG for IT teams. Look before you fix.">
+  <meta name="theme-color" content="#101b2c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='9' width='52' height='35' rx='6' fill='%2324476b'/%3E%3Crect x='11' y='14' width='42' height='25' rx='2' fill='%232ec4b6'/%3E%3Crect x='27' y='44' width='10' height='7' fill='%2324476b'/%3E%3Crect x='18' y='51' width='28' height='5' rx='2.5' fill='%2324476b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="The office. Click things to inspect them."></canvas>
+  <div id="labels"></div>
+  <div id="tip" class="hidden"></div>
+
+  <div id="hud" class="hidden">
+    <button id="hud-ticket" class="chip" title="Re-read the ticket"><span class="chip-k">Ticket</span><span id="hud-ticket-text"></span></button>
+    <div class="clock" aria-live="polite">
+      <div class="clock-time"><span id="clock-time">9:00 AM</span><span id="clock-day"></span></div>
+      <div class="clock-sub" id="clock-sub">0 min on this ticket</div>
+      <div class="clock-due hidden" id="clock-due"></div>
+      <div id="clock-pop"></div>
+    </div>
+    <div class="hud-btns">
+      <button id="btn-notes" class="round" aria-label="Notebook" title="Notebook (N)">📓<span id="notes-badge" class="badge hidden">0</span></button>
+      <button id="btn-look" class="round" aria-label="Show what I can inspect" title="Show what I can inspect (Q)">👁</button>
+      <button id="btn-menu" class="round" aria-label="Menu" title="Menu (Esc)">☰</button>
+    </div>
+  </div>
+
+  <div id="kbd-prompt" class="hidden"></div>
+  <div id="toasts"></div>
+
+  <div id="action-menu" class="panel hidden" role="dialog" aria-labelledby="am-title">
+    <div class="am-head">
+      <div><div id="am-title"></div><div id="am-sub"></div></div>
+      <button id="am-close" class="x" aria-label="Close">✕</button>
+    </div>
+    <div id="am-list"></div>
+    <div class="am-foot">Everything costs time. Press 1–9 to choose.</div>
+  </div>
+
+  <div id="dialog-catch" class="hidden"></div>
+  <div id="dialog" class="hidden" aria-live="polite">
+    <div id="dlg-name" class="hidden"></div>
+    <div id="dlg-prompt" class="hidden"></div>
+    <div id="dlg-text"></div>
+    <div id="dlg-hint">▸</div>
+  </div>
+
+  <section id="s-title" class="screen hidden">
+    <div class="title-wrap">
+      <div class="brand">
+        <div class="logo">IT<span>Simulator</span></div>
+        <div class="tagline">A troubleshooting RPG. Look before you fix.</div>
+      </div>
+      <ul class="howto">
+        <li><b>Click</b> things in the room to walk over and inspect them.</li>
+        <li><b>Ask</b> the client questions. They know more than they say.</li>
+        <li><b>Every action costs time.</b> Wrong guesses add up fast.</li>
+      </ul>
+      <div class="list-k">Tickets</div>
+      <div id="scenario-list" class="scenario-list"></div>
+      <div class="title-foot"><button id="t-sound" class="link"></button><span class="keys">Keys: WASD to walk · E inspect · Q show things · N notebook</span></div>
+    </div>
+  </section>
+
+  <section id="s-ticket" class="screen hidden">
+    <div class="ticket">
+      <div class="tk-head"><span class="tk-sys">IT Help Desk</span><span id="tk-num" class="tk-num"></span><span id="tk-pri" class="pill"></span></div>
+      <dl class="tk-meta">
+        <dt>From</dt><dd id="tk-from"></dd>
+        <dt>Opened</dt><dd id="tk-opened"></dd>
+        <dt>Subject</dt><dd id="tk-subject"></dd>
+      </dl>
+      <blockquote id="tk-body"></blockquote>
+      <div class="tk-goal"><span class="ico">🎯</span><span id="tk-goal"></span></div>
+      <div class="tk-actions"><button id="tk-go" class="btn primary">Head over →</button></div>
+    </div>
+  </section>
+
+  <section id="s-notes" class="screen hidden">
+    <div class="card notes">
+      <div class="card-head"><h2>📓 Notebook</h2><button class="x" data-close aria-label="Close">✕</button></div>
+      <div class="notes-ticket" id="notes-ticket"></div>
+      <h3>What you've found</h3>
+      <ol id="notes-list"></ol>
+      <p class="muted" id="notes-empty">Nothing yet. Look around and ask questions.</p>
+    </div>
+  </section>
+
+  <section id="s-pause" class="screen hidden">
+    <div class="card small">
+      <h2>Paused</h2>
+      <div class="stack">
+        <button id="p-resume" class="btn primary">Resume</button>
+        <button id="p-restart" class="btn">Restart this ticket</button>
+        <button id="p-sound" class="btn">Sound: On</button>
+        <button id="p-quit" class="btn ghost">Quit to tickets</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-end" class="screen hidden">
+    <div class="card end">
+      <div id="end-icon" class="end-icon"></div>
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <p id="end-deadline" class="deadline"></p>
+      <button id="end-go" class="btn primary">See how you did →</button>
+    </div>
+  </section>
+
+  <section id="s-debrief" class="screen hidden">
+    <div class="card debrief">
+      <div class="db-head">
+        <div><div class="db-k">Debrief</div><h2 id="db-title"></h2></div>
+        <div id="db-stars" class="stars"></div>
+      </div>
+      <div class="db-stats">
+        <div class="stat"><div class="v" id="db-time"></div><div class="k">your time</div></div>
+        <div class="stat"><div class="v" id="db-par"></div><div class="k">fastest fix</div></div>
+        <div class="stat"><div class="v" id="db-detour"></div><div class="k">lost to detours</div></div>
+      </div>
+      <p id="db-deadline" class="deadline"></p>
+      <div class="db-cols">
+        <div>
+          <h3>Your path</h3>
+          <ol id="db-path" class="path"></ol>
+        </div>
+        <div>
+          <div id="db-expert-wrap"><h3>The fast path</h3><ol id="db-expert" class="expert"></ol></div>
+          <div id="db-takeaways-wrap"><h3>Takeaways</h3><ul id="db-takeaways" class="takeaways"></ul></div>
+        </div>
+      </div>
+      <div class="db-actions"><button id="db-replay" class="btn primary">Try again</button><button id="db-menu" class="btn">Back to tickets</button></div>
+    </div>
+  </section>
+
+  <div id="error" class="hidden"></div>
+</div>
+</body>
+</html>

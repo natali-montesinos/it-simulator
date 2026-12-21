@@ -1,0 +1,429 @@
+{
+  "id": "printer-wont-print",
+  "title": "The Printer Won't Print",
+  "icon": "🖨️",
+  "difficulty": 1,
+  "summary": "Linda in Accounting has a 9:30 meeting and her printer just died. Or did it?",
+  "goal": "Find out what's really wrong with Linda's printer and fix it. Everything you do costs time, and her meeting starts at 9:30.",
+  "startTime": "09:00",
+  "deadline": {
+    "time": "09:30",
+    "label": "⏰ Linda's meeting: 9:30",
+    "lateLabel": "⏰ Meeting already started",
+    "met": "Linda made her 9:30 meeting with copies in hand.",
+    "missed": "Linda missed the start of her 9:30 budget meeting."
+  },
+
+  "ticket": {
+    "number": "INC-20417",
+    "priority": "High",
+    "from": "Linda Okafor, Accounting",
+    "opened": "Thursday, 8:52 AM",
+    "subject": "PRINTER IS BROKEN",
+    "body": "My printer stopped working. I've sent my Q3 report like five times and nothing comes out. I need printed copies for the 9:30 budget meeting!! Please hurry.",
+    "button": "Head to Linda's desk →"
+  },
+
+  "client": {
+    "name": "Linda",
+    "title": "Accounting",
+    "seat": "chair",
+    "rot": 180,
+    "mood": "worried",
+    "voice": 1.3,
+    "look": {
+      "skin": "#9c6644",
+      "hair": "#2b1d14",
+      "hairStyle": "bun",
+      "shirt": "#7b4fa0",
+      "inner": "#f1e3d3",
+      "pants": "#34364a",
+      "shoes": "#2b2b2b",
+      "glasses": true
+    },
+    "greeting": "Oh, thank goodness you're here! My printer's dead. I bet it needs new drivers. That's what fixed it last time."
+  },
+
+  "room": {
+    "width": 6.5,
+    "depth": 5,
+    "wallColor": "#dde3ea",
+    "floor": "carpet",
+    "floorColor": "#5f6f80",
+    "door": { "wall": "left", "at": 4.0 }
+  },
+
+  "props": [
+    { "id": "desk", "type": "desk", "pos": [3.4, 0.495] },
+    { "id": "chair", "type": "chair", "pos": [3.4, 1.3], "rot": 180 },
+    { "id": "monitor", "type": "monitor", "name": "Computer", "on": "desk", "pos": [3.3, 0.22],
+      "state": { "screen": { "mode": "desktop", "toast": { "title": "Q3 Report.pdf", "text": "Printer offline" } } } },
+    { "id": "keyboard", "type": "keyboard", "on": "desk", "pos": [3.3, 0.6], "partOf": "monitor" },
+    { "id": "mouse", "type": "mouse", "on": "desk", "pos": [3.64, 0.6], "partOf": "monitor" },
+    { "id": "sticky", "type": "sticky", "pos": [3.04, 0.24], "y": 0.95, "text": "IT help\nx4357" },
+    { "id": "lamp", "type": "lamp", "on": "desk", "pos": [2.76, 0.24], "rot": 15 },
+    { "id": "mug", "type": "mug", "on": "desk", "pos": [2.78, 0.62], "color": "#2a9d8f" },
+    { "id": "papers", "type": "papers", "on": "desk", "pos": [2.98, 0.66], "count": 5 },
+    { "id": "phone", "type": "phone", "on": "desk", "pos": [4.0, 0.45], "rot": -12 },
+    { "id": "pc", "type": "pc", "name": "Computer tower", "pos": [3.16, 0.42] },
+    { "id": "strip", "type": "powerstrip", "pos": [3.85, 0.32] },
+    { "id": "outlet", "type": "outlet", "wall": "back", "at": 3.6 },
+    { "id": "jack", "type": "jack", "wall": "back", "at": 2.05 },
+    { "id": "heater", "type": "heater", "pos": [2.5, 1.25], "rot": 70 },
+    { "id": "cabinet", "type": "cabinet", "pos": [4.68, 0.42] },
+    { "id": "printer", "type": "printer", "on": "cabinet", "pos": [4.68, 0.4], "state": { "power": "off" } },
+    { "id": "filecabinet", "type": "filecabinet", "pos": [1.25, 0.32] },
+    { "id": "plant", "type": "plant", "pos": [0.45, 0.45] },
+    { "id": "bookshelf", "type": "bookshelf", "pos": [0.17, 2.1], "rot": 90 },
+    { "id": "trash", "type": "trash", "pos": [5.35, 0.32] },
+    { "id": "clock", "type": "clock", "wall": "back", "at": 3.4 },
+    { "id": "whiteboard", "type": "whiteboard", "wall": "back", "at": 1.05, "y": 1.62, "width": 1.1, "height": 0.72,
+      "lines": [
+        { "text": "Q3 BUDGET MTG", "color": "#c1121f", "size": 40 },
+        { "text": "Thu 9:30, bring copies!", "color": "#1d3557" },
+        { "text": "Facilities: desk move +", "color": "#2a6f97", "size": 30 },
+        { "text": "heater install, Wed 2 PM", "color": "#2a6f97", "size": 30 }
+      ] },
+    { "id": "poster", "type": "poster", "wall": "back", "at": 5.65, "title": "TEAMWORK", "text": "Together everyone achieves more" },
+    { "id": "window", "type": "window", "wall": "right", "at": 2.4 }
+  ],
+
+  "cables": [
+    { "id": "strip-cord", "type": "power", "from": "strip.cord", "to": "outlet.s1", "color": "#eeede7" },
+    { "id": "pc-power", "type": "power", "from": "pc.power", "to": "strip.s1" },
+    { "id": "monitor-power", "type": "power", "from": "monitor.power", "to": "strip.s2" },
+    { "id": "lamp-cord", "type": "power", "from": "lamp.cord", "to": "strip.s3" },
+    { "id": "heater-cord", "type": "power", "from": "heater.cord", "to": "strip.s4", "color": "#e8e4da" },
+    { "id": "printer-power", "type": "power", "from": "printer.power", "to": "strip.s5", "plugged": false, "loose": [3.98, 0.58], "looseAngle": 200 },
+    { "id": "printer-usb", "type": "usb", "from": "printer.usb", "to": "pc.usb" },
+    { "id": "pc-net", "type": "ethernet", "from": "pc.net", "to": "jack.port" }
+  ],
+
+  "flags": {
+    "printerOn": false,
+    "printed": false,
+    "foundPlug": false,
+    "sawQueue": false,
+    "queueCleared": false,
+    "heaterMoved": false,
+    "knowsMove": false
+  },
+
+  "interactions": {
+    "printer": [
+      {
+        "id": "look-printer", "label": "Look at the printer", "minutes": 1, "anim": "look",
+        "outcomes": [
+          { "if": "printerOn", "result": "The display says Ready. Everything looks normal now.", "tag": "check" },
+          { "result": "It's completely dark. No display, no lights, not even the little power light.",
+            "clue": "The printer is completely dark: no display, no lights.", "tag": "key" }
+        ]
+      },
+      {
+        "id": "power-button", "label": "Press the power button", "minutes": 1, "anim": "use",
+        "outcomes": [
+          { "if": "printerOn", "result": "It's already on. Pressing it again would just turn it off.", "tag": "neutral" },
+          { "result": "You press it. Nothing. You hold it down for five seconds. Still nothing, not even a flicker.",
+            "clue": "Pressing the power button does nothing.", "tag": "key" }
+        ]
+      },
+      {
+        "id": "check-cord", "label": "Check the power cord at the back", "minutes": 1, "anim": "use",
+        "result": "The cord is pushed firmly into the back of the printer. It drops down behind the cabinet and disappears under the desk.",
+        "clue": "The power cord is firm at the printer. It runs under the desk.", "tag": "key"
+      },
+      {
+        "id": "check-usb-printer", "label": "Check the USB cable", "minutes": 1, "anim": "use",
+        "result": "The USB cable is snug in the back of the printer. It runs down to the computer under the desk.",
+        "clue": "The USB cable is firmly connected at the printer.", "tag": "check"
+      },
+      {
+        "id": "check-supplies", "label": "Check the paper and toner", "minutes": 2, "anim": "use",
+        "result": "Plenty of paper. The toner cartridge is seated. No paper jam.",
+        "clue": "Paper and toner are fine. No jam.", "tag": "check"
+      },
+      {
+        "id": "replace-toner", "label": "Replace the toner cartridge", "minutes": 10, "anim": "use",
+        "outcomes": [
+          { "if": "printerOn", "result": "You swap in a new cartridge. The printer was already working fine.",
+            "tag": "detour", "lesson": "The toner was never the problem." },
+          { "result": "You fetch a new cartridge from the supply closet and swap it in. The printer stays completely dark.",
+            "tag": "detour", "lesson": "Toner can't make a printer turn on. A dark display points to power, not supplies." }
+        ]
+      },
+      {
+        "id": "order-printer", "label": "Order a replacement printer", "minutes": 2880, "if": "!printerOn", "anim": "think",
+        "result": "You put in a purchase request for a new printer ($349). It arrives two days later.",
+        "tag": "detour", "lesson": "The printer was never broken. It was unplugged. Replacing hardware is the most expensive guess you can make.",
+        "end": "replaced"
+      }
+    ],
+
+    "monitor": [
+      {
+        "id": "read-screen", "label": "Read the screen", "minutes": 1, "anim": "look",
+        "outcomes": [
+          { "if": "printed", "result": "A notification in the corner: \"Q3 Report.pdf printed.\"", "tag": "check" },
+          { "result": "A notification in the corner: \"Q3 Report.pdf: Printer offline.\"",
+            "clue": "The computer says the printer is offline.", "tag": "check" }
+        ]
+      },
+      {
+        "id": "check-queue", "label": "Check the print queue", "minutes": 2, "anim": "type", "set": { "sawQueue": true },
+        "outcomes": [
+          { "if": "printed",
+            "props": { "monitor": { "screen": { "mode": "window", "title": "Print queue: Office Printer", "lines": [{ "text": "No documents waiting.", "color": "#2d6a4f" }] } } },
+            "result": "The queue is empty. Everything printed.", "tag": "check" },
+          { "if": "queueCleared",
+            "props": { "monitor": { "screen": { "mode": "window", "title": "Print queue: Office Printer", "lines": ["Q3 Report.pdf    12 pages    Waiting", { "text": "Printer status: OFFLINE", "color": "#c1121f" }] } } },
+            "result": "One copy of Q3 Report.pdf is waiting. Printer status: offline.", "tag": "check" },
+          { "props": { "monitor": { "screen": { "mode": "window", "title": "Print queue: Office Printer", "lines": [
+              "Q3 Report.pdf    12 pages    Waiting", "Q3 Report.pdf    12 pages    Waiting", "Q3 Report.pdf    12 pages    Waiting",
+              "Q3 Report.pdf    12 pages    Waiting", "Q3 Report.pdf    12 pages    Waiting", { "text": "Printer status: OFFLINE", "color": "#c1121f" }] } } },
+            "result": "Five copies of Q3 Report.pdf are stuck in the queue. Printer status: offline.",
+            "clue": "Print queue: 5 copies of the report are stuck. Status: printer offline.", "tag": "check" }
+        ]
+      },
+      {
+        "id": "cancel-extra", "label": "Cancel the four extra copies", "minutes": 1, "anim": "type",
+        "if": ["sawQueue", "!queueCleared", "!printed"],
+        "props": { "monitor": { "screen": { "mode": "window", "title": "Print queue: Office Printer", "lines": ["Q3 Report.pdf    12 pages    Waiting", { "text": "Printer status: OFFLINE", "color": "#c1121f" }] } } },
+        "set": { "queueCleared": true },
+        "result": "You cancel four of the five copies. One Q3 Report.pdf stays in the queue.",
+        "tag": "bonus", "lesson": "Clearing the duplicate jobs first kept 48 pages from printing."
+      },
+      {
+        "id": "restart-pc", "label": "Restart the computer", "minutes": 5, "anim": "type",
+        "outcomes": [
+          { "if": "printed", "result": "The computer restarts. Everything still works.", "tag": "neutral" },
+          { "if": "done:ask-restart", "result": "You restart it anyway, even though Linda already tried that twice. Still nothing prints.",
+            "tag": "detour", "lesson": "Linda had already restarted twice. Her answer told you this was a dead end." },
+          { "result": "The computer restarts. You try printing again. Nothing comes out.",
+            "tag": "detour", "lesson": "Restarting the computer can't help a printer with no power. And Linda had already tried it twice." }
+        ]
+      },
+      {
+        "id": "reinstall-driver", "label": "Reinstall the printer driver", "minutes": 20, "anim": "type",
+        "outcomes": [
+          { "if": "printed", "result": "You reinstall the driver. The printer was already working.",
+            "tag": "detour", "lesson": "The driver was never the problem." },
+          { "result": "You uninstall the driver, download it again and reinstall it. The computer still says the printer is offline. Nothing prints.",
+            "tag": "detour", "lesson": "\"It needs new drivers\" was Linda's guess, not a diagnosis. No driver can fix a printer with no power. The dark display was the clue." }
+        ]
+      },
+      {
+        "id": "check-network", "label": "Check the network settings", "minutes": 5, "anim": "type",
+        "result": "The computer is online and the network is fine. And this printer plugs into the computer by USB. It isn't on the network at all.",
+        "clue": "The printer connects by USB, not over the network.",
+        "tag": "detour", "lesson": "This printer connects by USB, so the network was a dead end. Asking how it connects rules that out in one minute."
+      }
+    ],
+
+    "pc": [
+      {
+        "id": "check-usb-pc", "label": "Check the USB cable at the computer", "minutes": 2, "anim": "crouch",
+        "result": "The USB cable from the printer is plugged firmly into the back of the computer.",
+        "clue": "The USB cable is firmly connected at the computer.", "tag": "check"
+      },
+      {
+        "id": "look-tower", "label": "Look at the computer tower", "minutes": 1, "anim": "crouch",
+        "result": "The power light is green and the fans are humming. The computer itself is fine.",
+        "tag": "check"
+      }
+    ],
+
+    "desk": [
+      {
+        "id": "look-under", "label": "Look under the desk", "minutes": 2, "anim": "crouch",
+        "focus": { "target": "strip", "dist": 1.1, "height": 0.42, "yaw": 25 },
+        "outcomes": [
+          { "if": "printerOn", "result": "The printer's plug is back in the power strip, right next to the heater's.", "tag": "neutral" },
+          { "result": "There's a power strip down here. The computer, monitor, lamp and a brand-new space heater are all plugged into it... and the printer's plug is lying on the floor right next to it.",
+            "clue": "The printer's plug is lying on the floor under the desk!", "set": { "foundPlug": true }, "tag": "key" }
+        ]
+      }
+    ],
+
+    "strip": [
+      {
+        "id": "look-strip", "label": "Look at the power strip", "minutes": 2, "anim": "crouch",
+        "focus": { "target": "strip", "dist": 1.1, "height": 0.42, "yaw": 25 },
+        "outcomes": [
+          { "if": "printerOn", "result": "Everything is plugged in, including the printer.", "tag": "neutral" },
+          { "result": "The computer, monitor, lamp and space heater are plugged into the strip. The fifth socket is empty, and the printer's plug is lying on the floor right next to it.",
+            "clue": "The printer's plug is lying on the floor under the desk!", "set": { "foundPlug": true }, "tag": "key" }
+        ]
+      },
+      {
+        "id": "plug-printer", "label": "Plug the printer back in", "minutes": 1, "anim": "crouch",
+        "if": ["foundPlug", "!printerOn"],
+        "focus": "printer",
+        "cables": { "printer-power": { "plugged": true } },
+        "set": { "printerOn": true, "printed": true },
+        "outcomes": [
+          { "if": "queueCleared",
+            "props": { "printer": { "power": "on", "print": 1 },
+                       "monitor": { "screen": { "mode": "desktop", "toast": { "title": "Q3 Report.pdf", "text": "Printed" }, "toastColor": "#2d9d6f", "toastIcon": "✓" } } },
+            "result": "Click. The printer wakes up, whirs, and prints one copy of the Q3 report.",
+            "say": "It's alive! You're a lifesaver!", "face": "happy", "tag": "key" },
+          { "props": { "printer": { "power": "on", "print": 5 },
+                       "monitor": { "screen": { "mode": "desktop", "toast": { "title": "Q3 Report.pdf (5 copies)", "text": "Printed" }, "toastColor": "#2d9d6f", "toastIcon": "✓" } } },
+            "result": "Click. The printer wakes up, whirs... and prints all five copies of the 12-page report.",
+            "say": "It's working! Wait. Why is it printing five copies?", "face": "surprised", "tag": "key",
+            "lesson": "Tip: cancel duplicate jobs before you bring a printer back. Linda's five clicks became 60 pages." }
+        ]
+      },
+      {
+        "id": "check-switch", "label": "Check the power strip's switch", "minutes": 1, "anim": "crouch",
+        "focus": { "target": "strip", "dist": 1.1, "height": 0.42, "yaw": 25 },
+        "result": "The switch is on and glowing red. The computer and the heater both run off this strip, so it has power.",
+        "clue": "The power strip is switched on and working.", "tag": "check"
+      }
+    ],
+
+    "heater": [
+      {
+        "id": "look-heater", "label": "Look at the space heater", "minutes": 1, "anim": "look",
+        "result": "A brand-new space heater, running full blast. Its cord runs under the desk.",
+        "clue": "A new space heater is plugged in under the desk.", "tag": "check"
+      },
+      {
+        "id": "move-heater", "label": "Plug the heater into the wall outlet", "minutes": 2, "anim": "crouch",
+        "if": "!heaterMoved",
+        "focus": { "target": "strip", "dist": 1.1, "height": 0.42, "yaw": 25 },
+        "cables": { "heater-cord": { "to": "outlet.s2" } },
+        "set": { "heaterMoved": true },
+        "outcomes": [
+          { "if": "foundPlug", "result": "You move the heater's plug from the power strip to the wall outlet.",
+            "say": "Huh. I didn't know that mattered.", "tag": "bonus",
+            "lesson": "Space heaters draw a lot of power. Plug them straight into a wall outlet, never a power strip." },
+          { "result": "You follow the heater's cord under the desk to a power strip, and spot the printer's plug lying on the floor next to it. You move the heater to the wall outlet while you're down there.",
+            "clue": "The printer's plug is lying on the floor under the desk!", "set": { "heaterMoved": true, "foundPlug": true }, "tag": "key",
+            "lesson": "Space heaters belong in a wall outlet, not a power strip. Following its cord also led you to the real problem." }
+        ]
+      }
+    ],
+
+    "phone": [
+      {
+        "id": "call-vendor", "label": "Call the printer company's support line", "minutes": 45, "anim": "phone",
+        "outcomes": [
+          { "if": "printerOn", "result": "You call support to tell them... it's working now. They're happy for you.",
+            "tag": "detour", "lesson": "No need to call. The printer was already fixed." },
+          { "result": "After 45 minutes of hold music, a support agent picks up and asks: \"Is it plugged in?\"",
+            "clue": "Printer support asked: is it plugged in?", "tag": "detour",
+            "lesson": "Calling for help before checking the basics cost 45 minutes, and support asked the first question you should have." }
+        ]
+      },
+      {
+        "id": "call-facilities", "label": "Call facilities about yesterday's desk move", "minutes": 3, "anim": "phone",
+        "if": "knowsMove",
+        "result": "Facilities says they moved the desk to fit the heater. \"We had to unplug a few things. Pretty sure we plugged it all back in.\"",
+        "clue": "Facilities unplugged things when they moved the desk yesterday.", "tag": "check"
+      }
+    ],
+
+    "jack": [
+      {
+        "id": "check-jack", "label": "Check the network cable", "minutes": 1, "anim": "crouch",
+        "result": "The blue network cable from the computer is clicked into the wall jack. The printer doesn't use this at all.",
+        "clue": "The network cable is fine, and only the computer uses it.", "tag": "check"
+      }
+    ],
+
+    "whiteboard": [
+      {
+        "id": "read-board", "label": "Read the whiteboard", "minutes": 1, "anim": "look", "focus": "whiteboard",
+        "result": "\"Q3 BUDGET MTG: Thu 9:30, bring copies!\" Below that: \"Facilities: desk move + heater install, Wed 2 PM.\" That was yesterday.",
+        "clue": "Whiteboard: facilities moved the desk yesterday afternoon.", "set": { "knowsMove": true }, "tag": "key"
+      }
+    ],
+
+    "client": [
+      {
+        "id": "ask-what", "ask": "What happens when you try to print?", "minutes": 1,
+        "say": "I click Print, it says it sent, and then... nothing. I've sent it five times!",
+        "clue": "Linda sent the report five times. Nothing printed.", "tag": "check"
+      },
+      {
+        "id": "ask-when", "ask": "When did it last work?", "minutes": 1,
+        "say": "Yesterday morning, fine! Then facilities came by after lunch to move my desk so my new space heater would fit.",
+        "clue": "It worked until facilities moved the desk yesterday afternoon.", "set": { "knowsMove": true }, "tag": "key"
+      },
+      {
+        "id": "ask-changed", "ask": "Has anything changed around your desk?", "minutes": 1,
+        "outcomes": [
+          { "if": "knowsMove", "say": "Just the desk move. Oh, and my heater! Isn't it great? It's freezing in here.", "tag": "check" },
+          { "say": "Well... facilities moved my desk yesterday so my new space heater would fit. But that has nothing to do with the printer.",
+            "clue": "It worked until facilities moved the desk yesterday afternoon.", "set": { "knowsMove": true }, "tag": "key" }
+        ]
+      },
+      {
+        "id": "ask-on", "ask": "Is the printer turned on?", "minutes": 1,
+        "say": "Of course it's on. It's always on. I never turn it off.",
+        "clue": "Linda says the printer is \"always on.\" (You haven't checked.)", "tag": "check"
+      },
+      {
+        "id": "ask-restart", "ask": "Have you restarted your computer?", "minutes": 1,
+        "say": "Twice! It didn't help.",
+        "clue": "Linda already restarted the computer twice.", "tag": "check"
+      },
+      {
+        "id": "ask-connect", "ask": "How is the printer connected?", "minutes": 1,
+        "say": "With the cable to my computer. It's just my printer. Nobody else uses it.",
+        "clue": "The printer connects by USB, not over the network.", "tag": "check"
+      },
+      {
+        "id": "ask-error", "ask": "Did you see any error messages?", "minutes": 1,
+        "say": "The computer said something about \"offline.\" I figured that's computer for \"broken.\"",
+        "clue": "The computer says the printer is offline.", "tag": "check"
+      },
+      {
+        "id": "ask-morning", "ask": "How's your morning going?", "minutes": 1, "tag": "neutral",
+        "outcomes": [
+          { "if": "printed", "say": "So much better now!" },
+          { "say": "Cold! That's why I finally got a space heater." }
+        ]
+      },
+      {
+        "id": "close-ticket", "label": "Tell Linda it's fixed and close the ticket", "minutes": 1,
+        "outcomes": [
+          { "if": "printed", "say": "Thank you! You're a lifesaver.", "face": "happy", "end": "fixed", "tag": "key" },
+          { "minutes": 10, "result": "You mark the ticket resolved and head for the door. Before you get there, Linda calls after you.",
+            "say": "Wait, it's STILL not printing! Can you please actually look at it?", "face": "annoyed", "tag": "detour",
+            "lesson": "Closing a ticket before you've seen the fix work means a callback. Always confirm it works first." }
+        ]
+      }
+    ]
+  },
+
+  "endings": {
+    "fixed": {
+      "type": "success",
+      "title": "Ticket resolved",
+      "text": "The printer was never broken. When facilities moved Linda's desk to fit her new space heater, the printer's plug got knocked out of the power strip."
+    },
+    "replaced": {
+      "type": "fail",
+      "title": "Ticket closed... expensively",
+      "text": "Two days later, facilities unboxes the new printer and reaches under the desk to plug it in, right next to the old printer's plug, lying on the floor. The old printer was fine. It just wasn't plugged in."
+    }
+  },
+
+  "debrief": {
+    "par": 6,
+    "expertPath": [
+      { "step": "Ask Linda when it last worked", "minutes": 1, "why": "\"Facilities moved my desk yesterday\" points straight at a cable." },
+      { "step": "Look at the printer", "minutes": 1, "why": "Completely dark, so it's a power problem, not drivers." },
+      { "step": "Look under the desk", "minutes": 2, "why": "The printer's plug is lying on the floor." },
+      { "step": "Plug the printer back in", "minutes": 1, "why": "Bonus: cancel the four extra copies in the print queue first." },
+      { "step": "Close the ticket once it prints", "minutes": 1 }
+    ],
+    "takeaways": [
+      "Look before you fix. The dark display said \"no power\" before anyone touched a driver.",
+      "Ask what changed. \"Facilities moved my desk yesterday\" led straight to a cable.",
+      "Clients describe symptoms. \"It needs new drivers\" was Linda's guess, not a diagnosis.",
+      "Confirm the fix works before you close the ticket."
+    ]
+  }
+}
